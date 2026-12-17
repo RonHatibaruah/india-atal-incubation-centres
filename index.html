@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>India Atal incubation centres</title>
+<meta name="claude:search" content="A searchable directory of India's Atal Innovation Mission incubators: Atal Incubation Centres, Established Incubation Centres and Atal Community Innovation Centres, state by state. Founders filter by state, sector and stage, open a centre to see its programs and notable incubated startups, and answer a short questionnaire to find programs that fit them. Styled like a survey map with a clickable tile map of Indian states.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap">
+<style>
+:root{color-scheme:light dark;
+--sea:light-dark(#bfe3ee,#0d1c24);--land:light-dark(#fbfbf2,#16303b);--bg:light-dark(#fbfbf2,#0d1c24);
+--ink:light-dark(#13242e,#e8efe9);--soft:light-dark(#4b5d66,#a9bcc3);--brown:light-dark(#a8551b,#e0955c);
+--mag:light-dark(#d6127e,#ff5fb0);--line:light-dark(#d9d6c4,#28434f);--card:light-dark(#ffffff,#122833);--chip:light-dark(#eef6f8,#1b3946)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Overpass,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--mag)}
+h1,h2,h3{line-height:1.05;margin:0}
+h1{font-size:clamp(32px,5vw,52px);font-weight:800}
+h2{font-size:clamp(24px,3vw,34px);font-weight:800}
+h3{font-size:19px;font-weight:800}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1240px;margin:0 auto}
+.scroll{overflow-x:auto}
+button,select,input{font:inherit;font-size:16px;color:inherit}
+:focus-visible{outline:3px solid var(--mag);outline-offset:2px}
+
+/* hero */
+#hero{background:var(--sea)}
+#hero .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,4vw,56px);align-items:center}
+.legend{background:var(--land);border:2px solid var(--ink);padding:clamp(18px,3vw,32px)}
+.legend p{color:var(--soft);margin:12px 0 0}
+.figs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 20px;margin:22px 0}
+.figs b{display:block;font-size:clamp(30px,4vw,44px);font-weight:800;line-height:1;color:var(--brown)}
+.figs span{font-size:14px;color:var(--soft)}
+.cta{display:inline-flex;align-items:center;min-height:44px;padding:0 20px;background:var(--mag);color:#fff;border:0;font-weight:800;text-decoration:none;cursor:pointer}
+#map{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:4px;max-width:620px;justify-self:center;width:100%}
+.tile{aspect-ratio:1;border:0;padding:2px;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;background:var(--land);color:var(--ink);line-height:1.05;font-size:clamp(10px,1.4vw,14px);font-weight:600}
+.tile b{font-size:clamp(13px,2vw,20px);font-weight:800}
+.tile[aria-pressed=true]{outline:3px solid var(--ink);outline-offset:1px}
+.maphint{grid-column:1/-1;font-size:13px;color:var(--soft);text-align:center;margin-top:6px}
+
+/* nav */
+nav{position:sticky;top:0;z-index:5;background:var(--ink);}
+nav .wrap{display:flex;gap:4px;padding:0 max(5vw,16px)}
+nav a{color:var(--bg);text-decoration:none;padding:14px 16px;min-height:44px;font-weight:600;flex:none}
+nav a[aria-current=page]{background:var(--mag);color:#fff}
+
+/* filters + cards */
+.filters{display:grid;grid-template-columns:2fr repeat(4,minmax(0,1fr));gap:10px;margin:18px 0}
+.filters input,.filters select,.finder select{width:100%;min-height:44px;padding:8px 10px;background:var(--card);border:1.5px solid var(--line)}
+.meta{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;color:var(--soft);font-size:14px}
+.ghost{min-height:44px;padding:0 14px;background:none;border:1.5px solid var(--line);cursor:pointer}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
+.card{background:var(--card);border:1.5px solid var(--line);padding:16px;display:flex;flex-direction:column;gap:8px;text-align:left;cursor:pointer;color:inherit}
+.card:hover{border-color:var(--ink)}
+.card small{color:var(--soft);font-size:14px}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{background:var(--chip);padding:2px 8px;font-size:13px}
+.tag.t{background:var(--ink);color:var(--bg);font-weight:800}
+.tag.open{background:var(--mag);color:#fff}
+.empty{padding:40px 0;color:var(--soft)}
+
+/* drawer */
+dialog{border:0;padding:0;max-width:760px;width:calc(100% - 24px);max-height:calc(100% - 24px);background:var(--bg);color:var(--ink)}
+dialog::backdrop{background:rgb(13 28 36 / .55)}
+.dh{position:sticky;top:0;background:var(--sea);padding:20px 20px 16px;display:flex;gap:12px;justify-content:space-between;align-items:start}
+.db{padding:4px 20px 24px}
+.db section{margin-top:20px}
+.db h3{margin-bottom:8px;color:var(--brown)}
+.prog{border-left:3px solid var(--mag);padding:6px 0 6px 12px;margin:10px 0}
+.prog dl{display:grid;grid-template-columns:8em minmax(0,1fr);gap:2px 10px;margin:6px 0 0;font-size:15px}
+.prog dt{color:var(--soft)}.prog dd{margin:0}
+.x{min-width:44px;min-height:44px;border:0;background:var(--ink);color:var(--bg);font-size:22px;cursor:pointer}
+ul.st{padding-left:18px;margin:0}ul.st li{margin:4px 0}
+.src{font-size:13px;color:var(--soft);overflow-wrap:anywhere}
+
+/* finder */
+.finder{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(16px,3vw,40px);align-items:start}
+.finder form{background:var(--sea);padding:20px;display:grid;gap:14px}
+.finder label{display:grid;gap:4px;font-weight:600;font-size:15px}
+.finder fieldset{border:0;padding:0;margin:0;display:grid;gap:6px}
+.finder legend{font-weight:600;font-size:15px;margin-bottom:4px}
+.chk{display:flex!important;gap:8px;align-items:center;font-weight:400!important;min-height:32px}
+.chk input{width:20px;height:20px}
+.res{display:grid;gap:12px}
+.hit{background:var(--card);border:1.5px solid var(--line);padding:14px 16px;display:grid;gap:6px}
+.hit .why{font-size:14px;color:var(--soft)}
+.score{height:6px;background:var(--chip)}.score i{display:block;height:100%;background:var(--mag)}
+.sub{color:var(--soft);margin:6px 0 0;max-width:70ch}
+
+/* schemes */
+.sch{background:var(--card);border:1.5px solid var(--line);padding:18px;display:grid;gap:8px}
+.sch ul{margin:0;padding-left:18px;font-size:15px}
+.sch .k{font-size:13px;color:var(--soft);font-weight:600}
+
+/* table */
+table{border-collapse:collapse;width:100%;background:var(--card)}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top;font-size:15px}
+th{font-size:14px;color:var(--soft)}
+td button{background:none;border:0;padding:0;color:var(--mag);cursor:pointer;text-align:left;font-size:15px}
+
+footer{background:var(--ink);color:var(--bg)}
+footer p{max-width:80ch;margin:6px 0;font-size:14px}
+footer a{color:inherit}
+[hidden]{display:none!important}
+
+@media(max-width:860px){#hero .wrap,.finder{grid-template-columns:minmax(0,1fr)}.filters{grid-template-columns:repeat(2,minmax(0,1fr))}.filters #q{grid-column:1/-1}}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--soft)}.stack td:empty{display:none}.prog dl{grid-template-columns:minmax(0,1fr)}.prog dt{margin-top:4px}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+
+<header id="hero" class="band">
+  <div class="wrap">
+    <div class="legend">
+      <h1>India's Atal incubation centres</h1>
+      <p>Every incubator backed by the Atal Innovation Mission, state by state: what each one runs, who it takes, and startups it has backed. Pick a state on the map or let the finder match you to programs.</p>
+      <div class="figs" id="figs"><div><b>…</b><span>Loading directory</span></div></div>
+      <a class="cta" href="#finder">Find programs for my startup</a>
+    </div>
+    <div id="map" role="group" aria-label="Centres per state, click a state to filter"></div>
+  </div>
+</header>
+
+<nav aria-label="Sections"><div class="wrap scroll">
+  <a href="#directory">Centres</a><a href="#finder">Program finder</a><a href="#schemes">National schemes</a><a href="#startups">Incubated startups</a>
+</div></nav>
+
+<main>
+<section id="v-directory" class="band"><div class="wrap">
+  <h2>Centres</h2>
+  <div class="filters">
+    <input id="q" type="search" placeholder="Search centre, city, host or startup" aria-label="Search centres">
+    <select id="fState" aria-label="State"><option value="">All states</option></select>
+    <select id="fType" aria-label="Centre type"><option value="">All types</option><option value="AIC">AIC: Atal Incubation Centre</option><option value="EIC">EIC: Established Incubation Centre</option><option value="ACIC">ACIC: Community Innovation Centre</option></select>
+    <select id="fSector" aria-label="Sector"><option value="">All sectors</option></select>
+    <select id="fStage" aria-label="Stage"><option value="">Any stage</option></select>
+  </div>
+  <div class="meta"><span id="count"></span><button class="ghost" id="reset" type="button">Clear filters</button></div>
+  <div class="cards" id="list" style="margin-top:12px"></div>
+</div></section>
+
+<section id="v-finder" class="band" hidden><div class="wrap">
+  <h2>Which programs fit you?</h2>
+  <p class="sub">Answer a few questions. Results rank national schemes and centres by how well they match; open any centre to check its current call before applying.</p>
+  <div class="finder" style="margin-top:18px">
+    <form id="ff">
+      <label>Where are you based?<select id="aState"><option value="">Anywhere in India</option></select></label>
+      <label>Your sector<select id="aSector"><option value="">Not sure / other</option></select></label>
+      <label>Your stage<select id="aStage">
+        <option value="idea">Idea only</option><option value="prototype" selected>Building a prototype</option>
+        <option value="early-revenue">Product launched, early revenue</option><option value="growth">Growing, raising funds</option></select></label>
+      <label>Are you registered?<select id="aReg">
+        <option value="no">Not yet a company</option><option value="young" selected>Registered, under 2 years old</option><option value="older">Registered, 2–10 years old</option></select></label>
+      <fieldset><legend>What do you need most?</legend>
+        <label class="chk"><input type="checkbox" id="nGrant" checked> Grant or seed money</label>
+        <label class="chk"><input type="checkbox" id="nSpace"> Workspace and labs</label>
+        <label class="chk"><input type="checkbox" id="nMentor" checked> Mentoring</label>
+        <label class="chk"><input type="checkbox" id="nMarket"> Customers and market access</label>
+      </fieldset>
+      <fieldset><legend>About you (optional)</legend>
+        <label class="chk"><input type="checkbox" id="pStudent"> Student or school innovator</label>
+        <label class="chk"><input type="checkbox" id="pWomen"> Woman-led startup</label>
+        <label class="chk"><input type="checkbox" id="pRural"> Rural, tier-2/3 or community innovator</label>
+      </fieldset>
+    </form>
+    <div>
+      <h3 style="margin-bottom:10px">National schemes that match</h3>
+      <div class="res" id="rSchemes"></div>
+      <h3 style="margin:24px 0 10px">Centres to approach</h3>
+      <div class="res" id="rCentres"></div>
+    </div>
+  </div>
+</div></section>
+
+<section id="v-schemes" class="band" hidden><div class="wrap">
+  <h2>National schemes</h2>
+  <p class="sub">Atal Innovation Mission programs, plus the central government grants founders most often combine with incubation (marked "other ministry").</p>
+  <div class="cards" id="schemes" style="margin-top:18px"></div>
+</div></section>
+
+<section id="v-startups" class="band" hidden><div class="wrap">
+  <h2>Incubated startups</h2>
+  <p class="sub">Notable startups listed by each centre. This is a sample, not a full portfolio: each centre's page links to its complete list where one is published.</p>
+  <div class="filters" style="grid-template-columns:2fr 1fr 1fr">
+    <input id="sq" type="search" placeholder="Search startup or what it does" aria-label="Search startups">
+    <select id="sSector" aria-label="Startup sector"><option value="">All sectors</option></select>
+    <select id="sState" aria-label="Startup state"><option value="">All states</option></select>
+  </div>
+  <div class="meta"><span id="scount"></span></div>
+  <div class="scroll" style="margin-top:10px"><table class="stack" id="stable"><thead><tr><th>Startup</th><th>What it does</th><th>Sector</th><th>Centre</th><th>State</th></tr></thead><tbody></tbody></table></div>
+</div></section>
+</main>
+
+<dialog id="dlg" aria-labelledby="dTitle"></dialog>
+
+<footer class="band"><div class="wrap">
+  <p><b>About this data.</b> Compiled from aim.gov.in, centre websites and public reports. <span id="asof"></span> Calls open and close often, and some centres publish little online, so always confirm on the centre's own site before applying. Each centre lists its sources.</p>
+  <p><b>Disclaimer.</b> This directory is an independent compilation for general information only. It is not an official website of, and is not endorsed by, the Atal Innovation Mission, NITI Aayog or any government body or incubation centre listed. Details such as eligibility, funding amounts, deadlines and startup lists may be incomplete, out of date or changed without notice, and nothing here is legal, financial or investment advice. Verify everything with the centre or scheme's official source before applying or making decisions. Names and trademarks belong to their respective owners, and Flugelsoft Labs accepts no liability for any loss arising from use of this information.</p>
+  <p style="margin-top:16px">© <span id="yr">2026</span> Flugelsoft Labs. All rights reserved.</p>
+</div></footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const url=u=>/^https?:\/\//i.test(u||'')?esc(u):'';
+const STAGES={idea:'Idea',prototype:'Prototype','early-revenue':'Early revenue',growth:'Growth'};
+const TYPES={AIC:'Atal Incubation Centre',EIC:'Established Incubation Centre',ACIC:'Atal Community Innovation Centre'};
+// tile map: state -> [col,row,short]
+const TILES={'Jammu and Kashmir':[3,0,'J&K'],'Ladakh':[4,0,'LA'],'Punjab':[3,1,'PB'],'Himachal Pradesh':[4,1,'HP'],
+'Chandigarh':[2,2,'CH'],'Haryana':[3,2,'HR'],'Delhi':[4,2,'DL'],'Uttarakhand':[5,2,'UK'],
+'Rajasthan':[2,3,'RJ'],'Uttar Pradesh':[4,3,'UP'],'Bihar':[5,3,'BR'],'Sikkim':[6,3,'SK'],'Arunachal Pradesh':[8,3,'AR'],
+'Gujarat':[1,4,'GJ'],'Madhya Pradesh':[3,4,'MP'],'Chhattisgarh':[4,4,'CG'],'Jharkhand':[5,4,'JH'],'West Bengal':[6,4,'WB'],'Assam':[7,4,'AS'],'Nagaland':[8,4,'NL'],
+'Dadra and Nagar Haveli and Daman and Diu':[1,5,'DNH'],'Maharashtra':[3,5,'MH'],'Telangana':[4,5,'TG'],'Odisha':[5,5,'OD'],'Meghalaya':[7,5,'ML'],'Manipur':[8,5,'MN'],
+'Goa':[2,6,'GA'],'Karnataka':[3,6,'KA'],'Andhra Pradesh':[4,6,'AP'],'Tripura':[7,6,'TR'],'Mizoram':[8,6,'MZ'],
+'Lakshadweep':[1,7,'LD'],'Kerala':[3,7,'KL'],'Tamil Nadu':[4,7,'TN'],'Puducherry':[5,7,'PY'],'Andaman and Nicobar Islands':[7,7,'AN']};
+
+let D={centres:[],schemes:[]},F={q:'',state:'',type:'',sector:'',stage:''};
+try{Object.assign(F,JSON.parse(localStorage.getItem('aic-f')||'{}'))}catch(e){}
+const save=()=>{try{localStorage.setItem('aic-f',JSON.stringify(F))}catch(e){}};
+
+const opts=(sel,vals,lab=v=>v)=>{const el=$(sel);el.insertAdjacentHTML('beforeend',vals.map(v=>`<option value="${esc(v)}">${esc(lab(v))}</option>`).join(''))};
+const uniq=a=>[...new Set(a.filter(Boolean))].sort((x,y)=>x.localeCompare(y));
+const sState=s=>{const t=(s.status||'').toLowerCase();if(/^closed|inactive|not verified as active|no launch|not published|not currently open|no open|single 2020|was for australian|fully committed|consultation/.test(t))return'closed';if(/rolling|^active|ongoing|open|periodic|annual/.test(t))return'open';return''};
+const SLAB={open:'Open, rolling or periodic',closed:'No open call now'};
+const isOpen=c=>(c.programs||[]).some(p=>{const t=p.status||'';return /open|rolling|ongoing|accepting|standing/i.test(t)&&!/closed|not yet|coming soon|paused|opening soon/i.test(t)});
+
+function figs(){
+  const c=D.centres,st=uniq(c.map(x=>x.state)),pr=c.reduce((n,x)=>n+(x.programs||[]).length,0),su=c.reduce((n,x)=>n+(x.startups||[]).length,0);
+  const n=t=>c.filter(x=>x.type===t).length;
+  $('#figs').innerHTML=[[c.length,`centres in ${st.length} states and UTs`],[n('AIC'),`AICs, plus ${n('EIC')} EICs and ${n('ACIC')} ACICs`],[pr,'programs listed'],[su,'notable startups']].map(([b,s])=>`<div><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join('');
+}
+
+function map(){
+  const cnt={};D.centres.forEach(c=>cnt[c.state]=(cnt[c.state]||0)+1);
+  const max=Math.max(1,...Object.values(cnt));
+  $('#map').innerHTML=Object.entries(TILES).map(([s,[x,y,k]])=>{
+    const n=cnt[s]||0,a=n?0.25+0.75*n/max:0;
+    const bg=n?`color-mix(in srgb, var(--mag) ${Math.round(a*100)}%, var(--land))`:'';
+    const dark=a>0.55?'color:#fff;':'';
+    return `<button class="tile" style="grid-column:${x+1};grid-row:${y+1};${bg?'background:'+bg+';':''}${dark}" data-s="${esc(s)}" aria-pressed="${F.state===s}" title="${esc(s)}: ${n} centre${n==1?'':'s'}"><span>${esc(k)}</span><b>${n||''}</b></button>`}).join('')+'<div class="maphint" style="grid-row:9">Number of centres per state. Deeper pink means more.</div>';
+}
+
+function match(c){
+  const q=F.q.trim().toLowerCase();
+  if(F.state&&c.state!==F.state)return false;
+  if(F.type&&c.type!==F.type)return false;
+  if(F.sector&&!(c.sectors||[]).includes(F.sector))return false;
+  if(F.stage&&!(c.stages||[]).includes(F.stage))return false;
+  if(q){const hay=[c.name,c.host,c.city,c.state,(c.sectors||[]).join(' '),(c.startups||[]).map(s=>s.name+' '+s.desc).join(' '),(c.programs||[]).map(p=>p.name).join(' ')].join(' ').toLowerCase();if(!hay.includes(q))return false}
+  return true;
+}
+
+function list(){
+  const rows=D.centres.filter(match);
+  $('#count').textContent=`${rows.length} of ${D.centres.length} centres`;
+  $('#list').innerHTML=rows.length?rows.map(c=>`<button class="card" data-id="${esc(c.id)}" type="button">
+    <div class="tags"><span class="tag t">${esc(c.type)}</span>${isOpen(c)?'<span class="tag open">Call open</span>':''}</div>
+    <h3>${esc(c.name)}</h3>
+    <small>${esc([c.host,[c.city,c.state].filter(Boolean).join(', ')].filter(Boolean).join(' · '))}</small>
+    <div class="tags">${(c.sectors||[]).slice(0,4).map(s=>`<span class="tag">${esc(s)}</span>`).join('')}</div>
+    <small>${(c.programs||[]).length} program${(c.programs||[]).length==1?'':'s'} · ${(c.startups||[]).length} startups listed</small>
+  </button>`).join(''):'<p class="empty">No centre matches these filters. Try clearing one.</p>';
+  ['q','state','type','sector','stage'].forEach(k=>{const el=$('#'+(k=='q'?'q':'f'+k[0].toUpperCase()+k.slice(1)));if(el.value!==F[k])el.value=F[k]});
+  document.querySelectorAll('.tile').forEach(t=>t.setAttribute('aria-pressed',t.dataset.s===F.state));
+  save();
+}
+
+function open(id){
+  const c=D.centres.find(x=>x.id===id);if(!c)return;
+  const dl=(p)=>[['Who can apply',p.eligibility],['Benefits',p.benefits],['Duration',p.duration],['Equity / fees',[p.equity,p.fees].filter(Boolean).join(' · ')],['Status',p.status]].filter(([,v])=>v).map(([k,v])=>`<dt>${k}</dt><dd>${esc(v)}</dd>`).join('');
+  $('#dlg').innerHTML=`<div class="dh"><div><div class="tags"><span class="tag t">${esc(c.type)}</span><span class="tag">${esc(TYPES[c.type]||'')}</span></div>
+    <h2 id="dTitle" style="margin-top:8px">${esc(c.name)}</h2><p class="sub">${esc([c.host,c.city,c.state].filter(Boolean).join(' · '))}${c.year?' · since '+esc(c.year):''}</p></div>
+    <button class="x" type="button" data-close aria-label="Close">×</button></div>
+  <div class="db">
+    ${c.about?`<p>${esc(c.about)}</p>`:''}
+    <div class="tags">${(c.sectors||[]).map(s=>`<span class="tag">${esc(s)}</span>`).join('')}${(c.stages||[]).map(s=>`<span class="tag">${esc(STAGES[s]||s)} stage</span>`).join('')}</div>
+    <section><h3>Programs</h3>${(c.programs||[]).length?c.programs.map(p=>`<div class="prog"><b>${esc(p.name)}</b>${p.kind?` <span class="tag">${esc(p.kind)}</span>`:''}<dl>${dl(p)}</dl>${url(p.applyUrl)?`<p style="margin:6px 0 0"><a href="${url(p.applyUrl)}" target="_blank" rel="noopener">Program page or application</a></p>`:''}</div>`).join(''):'<p class="sub">No program details published online. Contact the centre directly.</p>'}</section>
+    <section><h3>Notable incubated startups</h3>${(c.startups||[]).length?`<ul class="st">${c.startups.map(s=>`<li><b>${url(s.url)?`<a href="${url(s.url)}" target="_blank" rel="noopener">${esc(s.name)}</a>`:esc(s.name)}</b>${s.sector?` · ${esc(s.sector)}`:''}${s.desc?`: ${esc(s.desc)}`:''}</li>`).join('')}</ul>`:'<p class="sub">No startup list found online.</p>'}
+      ${url(c.portfolioUrl)?`<p><a href="${url(c.portfolioUrl)}" target="_blank" rel="noopener">Full portfolio on the centre's site</a></p>`:''}</section>
+    <section><h3>Contact</h3>${url(c.website)?`<p><a href="${url(c.website)}" target="_blank" rel="noopener">${esc(c.website)}</a></p>`:''}${c.contact?`<p>${esc(c.contact)}</p>`:''}${!url(c.website)&&!c.contact?'<p class="sub">No website found.</p>':''}</section>
+    ${(c.sources||[]).length?`<section><h3>Sources</h3><p class="src">${c.sources.filter(url).map(s=>`<a href="${url(s)}" target="_blank" rel="noopener">${esc(s)}</a>`).join('<br>')}</p>${c.asOf?`<p class="src">Checked ${esc(c.asOf)}</p>`:''}</section>`:''}
+  </div>`;
+  $('#dlg').showModal();
+}
+
+function schemes(){
+  $('#schemes').innerHTML=D.schemes.map(s=>`<article class="sch">
+    <div class="tags"><span class="tag t">${esc(s.isAIM?'AIM':s.owner)}</span>${s.isAIM?'':'<span class="tag">Other ministry</span>'}<span class="tag">${esc(s.category)}</span>${sState(s)?`<span class="tag${sState(s)==='open'?' open':''}">${SLAB[sState(s)]}</span>`:''}</div>
+    <h3>${esc(s.name)}</h3><p style="margin:0">${esc(s.who)}</p>
+    ${s.maxFunding?`<p style="margin:0"><span class="k">Funding</span><br><b style="color:var(--brown)">${esc(s.maxFunding)}</b></p>`:''}
+    ${(s.eligibility||[]).length?`<span class="k">Who can apply</span><ul>${s.eligibility.map(e=>`<li>${esc(e)}</li>`).join('')}</ul>`:''}
+    ${(s.benefits||[]).length?`<span class="k">What you get</span><ul>${s.benefits.map(e=>`<li>${esc(e)}</li>`).join('')}</ul>`:''}
+    ${s.howToApply?`<span class="k">How to apply</span><p style="margin:0;font-size:15px">${esc(s.howToApply)}</p>`:''}
+    ${s.status?`<p class="src" style="margin:0">Status: ${esc(s.status)}</p>`:''}
+    ${url(s.applyUrl)?`<a href="${url(s.applyUrl)}" target="_blank" rel="noopener">Official page</a>`:''}
+  </article>`).join('');
+}
+
+let SU=[];
+function startups(){
+  const q=$('#sq').value.trim().toLowerCase(),sec=$('#sSector').value,st=$('#sState').value;
+  const rows=SU.filter(s=>(!sec||s.sector===sec)&&(!st||s.state===st)&&(!q||(s.name+' '+s.desc).toLowerCase().includes(q)));
+  $('#scount').textContent=`${rows.length} startups`;
+  $('#stable tbody').innerHTML=rows.map(s=>`<tr><td><b>${url(s.url)?`<a href="${url(s.url)}" target="_blank" rel="noopener">${esc(s.name)}</a>`:esc(s.name)}</b></td><td>${esc(s.desc)}</td><td>${esc(s.sector)}</td><td><button type="button" data-id="${esc(s.cid)}">${esc(s.centre)}</button></td><td>${esc(s.state)}</td></tr>`).join('');
+}
+
+// finder
+const NEED={nGrant:['grant','fund','challenge','acceleration'],nSpace:['incubation'],nMentor:['mentoring','incubation','acceleration'],nMarket:['acceleration','challenge']};
+function finder(){
+  const A={state:$('#aState').value,sector:$('#aSector').value,stage:$('#aStage').value,reg:$('#aReg').value};
+  const need=Object.keys(NEED).filter(k=>$('#'+k).checked),stu=$('#pStudent').checked,wom=$('#pWomen').checked,rur=$('#pRural').checked;
+  const sc=D.schemes.map(s=>{
+    let p=0,why=[];const txt=[s.name,s.who,(s.eligibility||[]).join(' ')].join(' ').toLowerCase();
+    if((s.stages||[]).includes(A.stage)){p+=3;why.push(`fits ${STAGES[A.stage].toLowerCase()} stage`)}
+    const hitN=need.filter(k=>NEED[k].includes(s.category));if(hitN.length){p+=2+(hitN[0]==='nGrant'&&/grant|fund/.test(s.category)?1:0);why.push(`offers ${s.category}`)}
+    if(s.category==='school'){if(stu){p+=3;why.push('for students')}else p-=6}
+    if(stu&&/student|school|universit|college/.test(txt)&&s.category!=='school'){p+=1}
+    if(wom&&/women|woman/.test(txt)){p+=2;why.push('has a women-led track')}
+    if(rur&&/community|rural|tier|district|vernacular|language/.test(txt)){p+=2;why.push('reaches community or tier-2/3 innovators')}
+    if(A.reg==='no'&&/dpiit|registered|incorporated|private limited/.test(txt)&&!/idea|individual/.test(txt)){p-=2;why.push('needs a registered company first')}
+    if(A.reg==='older'&&/less than 2 years|not older than two|under 2 years|within 2 years/.test(txt)){p-=3;why.push('usually limited to companies under 2 years old')}
+    if(A.sector&&txt.includes(A.sector.toLowerCase().split(/[ /]/)[0])){p+=1;why.push('mentions your sector')}
+    const ss=sState(s);if(ss==='closed'){p-=3;why.push('no open call right now')}else if(ss==='open')p+=1;
+    return {s,p,why};
+  }).filter(x=>x.p>0).sort((a,b)=>b.p-a.p).slice(0,8);
+  const top=Math.max(1,...sc.map(x=>x.p));
+  $('#rSchemes').innerHTML=sc.length?sc.map(({s,p,why})=>`<div class="hit"><div class="score"><i style="width:${Math.round(100*p/top)}%"></i></div><b>${esc(s.name)}</b><span class="why">${esc(why.join(' · '))}</span>${s.maxFunding?`<span>${esc(s.maxFunding)}</span>`:''}${url(s.applyUrl)?`<a href="${url(s.applyUrl)}" target="_blank" rel="noopener">Official page</a>`:''}</div>`).join(''):'<p class="sub">No national scheme fits these answers well. Try another stage.</p>';
+
+  const cc=D.centres.map(c=>{
+    let p=0,why=[];
+    if(A.state){if(c.state===A.state){p+=4;why.push(`in ${c.state}`)}}
+    if(A.sector){if((c.sectors||[]).includes(A.sector)){p+=3;why.push(`focus on ${A.sector}`)}else if((c.sectors||[]).includes('Sector agnostic')){p+=1;why.push('sector agnostic')}}
+    if((c.stages||[]).includes(A.stage)){p+=2;why.push(`takes ${STAGES[A.stage].toLowerCase()} stage`)}
+    if(isOpen(c)){p+=1;why.push('call open')}
+    if(rur&&c.type==='ACIC'){p+=3;why.push('community innovation centre')}
+    if(stu&&/student|pre-incubation/i.test((c.programs||[]).map(x=>x.name+' '+x.eligibility).join(' '))){p+=1;why.push('has a student or pre-incubation track')}
+    if(wom&&/women|woman|she/i.test((c.programs||[]).map(x=>x.name+' '+x.eligibility).join(' '))){p+=2;why.push('has a women-led program')}
+    if(need.includes('nGrant')&&/seed|sisfs|grant|big|prayas|fund/i.test((c.programs||[]).map(x=>x.name+' '+x.benefits).join(' '))){p+=1;why.push('offers seed or grant support')}
+    return {c,p,why};
+  }).filter(x=>x.p>=3).sort((a,b)=>b.p-a.p).slice(0,10);
+  const ct=Math.max(1,...cc.map(x=>x.p));
+  $('#rCentres').innerHTML=cc.length?cc.map(({c,p,why})=>`<div class="hit"><div class="score"><i style="width:${Math.round(100*p/ct)}%"></i></div><b>${esc(c.name)} <span class="tag t">${esc(c.type)}</span></b><span class="why">${esc([c.city,c.state].filter(Boolean).join(', '))} · ${esc(why.join(' · '))}</span><button class="ghost" type="button" data-id="${esc(c.id)}">See programs and startups</button></div>`).join(''):'<p class="sub">No close centre match. Pick a state or sector, or browse all centres.</p>';
+}
+
+// routing
+const VIEWS=['directory','finder','schemes','startups'];
+function route(){
+  const h=location.hash.slice(1),v=VIEWS.includes(h)?h:'directory';
+  VIEWS.forEach(x=>$('#v-'+x).hidden=x!==v);
+  document.querySelectorAll('nav a').forEach(a=>{if(a.hash==='#'+v)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')});
+  if(VIEWS.includes(h))$('nav').scrollIntoView({block:'start'});
+}
+addEventListener('hashchange',route);
+
+// events
+document.addEventListener('click',e=>{
+  const t=e.target.closest('[data-id],[data-s],[data-close]');if(!t)return;
+  if(t.dataset.close!==undefined){$('#dlg').close();return}
+  if(t.dataset.s!==undefined){F.state=F.state===t.dataset.s?'':t.dataset.s;list();if(location.hash!=='#directory')location.hash='directory';else $('#v-directory').scrollIntoView({block:'start'});return}
+  open(t.dataset.id);
+});
+$('#dlg').addEventListener('click',e=>{if(e.target===$('#dlg'))$('#dlg').close()});
+[['#q','q','input'],['#fState','state','change'],['#fType','type','change'],['#fSector','sector','change'],['#fStage','stage','change']].forEach(([s,k,ev])=>$(s).addEventListener(ev,e=>{F[k]=e.target.value;list()}));
+$('#reset').addEventListener('click',()=>{F={q:'',state:'',type:'',sector:'',stage:''};list()});
+['#sq','#sSector','#sState'].forEach(s=>$(s).addEventListener('input',startups));
+$('#ff').addEventListener('change',finder);$('#ff').addEventListener('submit',e=>e.preventDefault());
+
+addEventListener('claude:export',e=>e.detail.setRows('#list',D.centres.map(c=>({Centre:c.name,Type:c.type,Host:c.host,City:c.city,State:c.state,Sectors:(c.sectors||[]).join(', '),Stages:(c.stages||[]).join(', '),Programs:(c.programs||[]).map(p=>p.name).join('; '),'Notable startups':(c.startups||[]).map(s=>s.name).join(', '),Website:c.website}))));
+
+fetch('data.json').then(r=>{if(!r.ok)throw new Error(r.status);return r.json()}).then(d=>{
+  D=d;D.centres.sort((a,b)=>a.state.localeCompare(b.state)||a.name.localeCompare(b.name));
+  const states=uniq(D.centres.map(c=>c.state)),secs=uniq(D.centres.flatMap(c=>c.sectors||[]));
+  opts('#fState',states);opts('#aState',states);opts('#sState',states);
+  opts('#fSector',secs);opts('#aSector',secs);
+  opts('#fStage',Object.keys(STAGES),k=>STAGES[k]);
+  SU=D.centres.flatMap(c=>(c.startups||[]).map(s=>({...s,centre:c.name,cid:c.id,state:c.state}))).sort((a,b)=>a.name.localeCompare(b.name));
+  opts('#sSector',uniq(SU.map(s=>s.sector)));
+  $('#asof').textContent=d.asOf?`Data checked ${d.asOf}.`:'';
+  figs();map();list();schemes();startups();finder();route();
+}).catch(err=>{$('#figs').innerHTML=`<div><b>!</b><span>Couldn't load the directory data (${esc(err.message)}). Reload to try again.</span></div>`});
+}
+</script>
+</body>
+</html>
