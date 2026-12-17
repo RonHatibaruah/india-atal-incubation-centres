@@ -22,4 +22,6 @@ Compiled in December 2026 from aim.gov.in, centre websites and public reports. E
 ## Disclaimer
 This is an independent compilation for general information only. It is not an official website of the Atal Innovation Mission, NITI Aayog or any listed centre, and none of them endorse it. Nothing here is legal, financial or investment advice.
 
+Author: [Kalyanjit Hatibaruah](https://linkedin.com/in/kalyanjit) / [Ron Hatibaruah](https://linkedin.com/in/ronhatibaruah)
+
 © 2026 Flugelsoft Labs. All rights reserved.
