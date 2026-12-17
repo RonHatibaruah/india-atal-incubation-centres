@@ -1,0 +1,25 @@
+:root{color-scheme:light dark;--sea:light-dark(#bfe3ee,#0d1c24);--land:light-dark(#fbfbf2,#16303b);--bg:light-dark(#fbfbf2,#0d1c24);--ink:light-dark(#13242e,#e8efe9);--soft:light-dark(#4b5d66,#a9bcc3);--brown:light-dark(#a8551b,#e0955c);--mag:light-dark(#d6127e,#ff5fb0);--line:light-dark(#d9d6c4,#28434f);--card:light-dark(#fff,#122833);--chip:light-dark(#eef6f8,#1b3946)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Overpass,system-ui,sans-serif;overflow-x:clip}
+a{color:var(--mag)}
+h1,h2{line-height:1.08;margin:0}h1{font-size:clamp(30px,4.6vw,48px);font-weight:800}h2{font-size:24px;font-weight:800;color:var(--brown);margin:32px 0 10px}
+.band{padding:clamp(22px,4vw,48px) max(5vw,16px)}.wrap{max-width:960px;margin:0 auto}
+header{background:var(--sea)}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink);margin-bottom:22px}
+.brand b{display:block;font-size:20px;font-weight:800;line-height:1.1}.brand small{display:block;font-size:13px;color:var(--soft)}
+.crumbs{font-size:14px;color:var(--soft);margin:0 0 12px;display:flex;flex-wrap:wrap;gap:6px}.crumbs a{color:var(--ink)}
+.lead{color:var(--soft);margin:10px 0 0;max-width:70ch}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:14px 0 0;padding:0;list-style:none}
+.tag{background:var(--chip);padding:2px 8px;font-size:13px}.tag.t{background:var(--ink);color:var(--bg);font-weight:800}
+.prog{border-left:3px solid var(--mag);padding:6px 0 6px 12px;margin:12px 0}
+.prog h3{margin:0;font-size:18px}
+dl{display:grid;grid-template-columns:9em minmax(0,1fr);gap:2px 12px;margin:8px 0 0;font-size:15px}dt{color:var(--soft)}dd{margin:0}
+ul.list{padding-left:20px}ul.list li{margin:5px 0}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px;padding:0;list-style:none}
+.cards li{background:var(--card);border:1.5px solid var(--line);padding:14px}
+.cards a{font-weight:800;color:var(--ink);font-size:18px}
+.cards p{margin:6px 0 0;font-size:14px;color:var(--soft)}
+.cta{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;background:var(--mag);color:#fff;font-weight:800;text-decoration:none;margin-top:18px}
+.src{font-size:13px;color:var(--soft);overflow-wrap:anywhere}
+footer{background:var(--ink);color:var(--bg);font-size:14px}footer a{color:inherit}footer p{max-width:80ch;margin:6px 0}
+@media(max-width:600px){dl{grid-template-columns:minmax(0,1fr)}dt{margin-top:4px}}

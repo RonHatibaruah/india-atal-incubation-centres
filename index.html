@@ -3,8 +3,35 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>India Atal incubation centres</title>
-<meta name="claude:search" content="A searchable directory of India's Atal Innovation Mission incubators: Atal Incubation Centres, Established Incubation Centres and Atal Community Innovation Centres, state by state. Founders filter by state, sector and stage, open a centre to see its programs and notable incubated startups, and answer a short questionnaire to find programs that fit them. Styled like a survey map with a clickable tile map of Indian states.">
+<title>Atal Incubation Centres in India: State-wise AIC Directory, Programs &amp; Startups</title>
+<meta name="claude:search" content="A searchable directory of India's Atal Innovation Mission incubators: Atal Incubation Centres, Established Incubation Centres and Atal Community Innovation Centres, state by state. Founders filter by state, sector and stage, open a centre to see its programs and notable incubated startups, and answer a short questionnaire to find programs that fit them. Styled like a survey map with a clickable tile map of Indian states, under an AIC Directory logo.">
+<meta name="description" content="All 118 Atal Incubation Centres (AIC), EICs and ACICs in India, state by state: programs, eligibility, seed funding, open calls and 509 incubated startups.">
+<meta name="keywords" content="Atal Incubation Centre, AIC list, Atal Innovation Mission, AIM NITI Aayog, startup incubators India, ACIC, EIC, seed fund, startup programs by state">
+<meta name="author" content="Kalyanjit Hatibaruah, Ron Hatibaruah">
+<meta name="publisher" content="Flugelsoft Labs">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#bfe3ee" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0d1c24" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://labs.flugelsoft.com/india-atal-incubation-centres/">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AIC Directory">
+<meta property="og:title" content="India's Atal incubation centres: every AIC, program and startup, state by state">
+<meta property="og:description" content="All 118 Atal Incubation Centres (AIC), EICs and ACICs in India, state by state: programs, eligibility, seed funding, open calls and 509 incubated startups.">
+<meta property="og:url" content="https://labs.flugelsoft.com/india-atal-incubation-centres/">
+<meta property="og:image" content="https://labs.flugelsoft.com/india-atal-incubation-centres/assets/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="AIC Directory: India's Atal incubation centres, 118 centres, 341 programs, 509 startups">
+<meta property="og:locale" content="en_IN">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="India's Atal incubation centres: every AIC, program and startup">
+<meta name="twitter:description" content="All 118 Atal Incubation Centres (AIC), EICs and ACICs in India, state by state: programs, eligibility, seed funding, open calls and 509 incubated startups.">
+<meta name="twitter:image" content="https://labs.flugelsoft.com/india-atal-incubation-centres/assets/og-image.png">
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebSite", "@id": "https://labs.flugelsoft.com/india-atal-incubation-centres/#website", "url": "https://labs.flugelsoft.com/india-atal-incubation-centres/", "name": "AIC Directory", "alternateName": "India's Atal incubation centres", "description": "All 118 Atal Incubation Centres (AIC), EICs and ACICs in India, state by state: programs, eligibility, seed funding, open calls and 509 incubated startups.", "inLanguage": "en-IN", "publisher": {"@id": "https://labs.flugelsoft.com/india-atal-incubation-centres/#org"}, "author": [{"@type": "Person", "name": "Kalyanjit Hatibaruah", "url": "https://linkedin.com/in/kalyanjit"}, {"@type": "Person", "name": "Ron Hatibaruah", "url": "https://linkedin.com/in/ronhatibaruah"}]}, {"@type": "Organization", "@id": "https://labs.flugelsoft.com/india-atal-incubation-centres/#org", "name": "Flugelsoft Labs", "url": "https://labs.flugelsoft.com/", "logo": "https://labs.flugelsoft.com/india-atal-incubation-centres/assets/icon-512.png"}, {"@type": "Dataset", "name": "Atal Innovation Mission incubation centres in India", "description": "118 AIM-backed incubation centres across 25 states and UTs, with 341 programs and 509 notable incubated startups.", "url": "https://labs.flugelsoft.com/india-atal-incubation-centres/", "keywords": ["Atal Incubation Centre", "AIC", "Atal Innovation Mission", "NITI Aayog", "startup incubator India", "ACIC", "EIC"], "spatialCoverage": "India", "temporalCoverage": "2026-12", "isAccessibleForFree": true, "creator": {"@id": "https://labs.flugelsoft.com/india-atal-incubation-centres/#org"}, "distribution": {"@type": "DataDownload", "encodingFormat": "application/json", "contentUrl": "https://labs.flugelsoft.com/india-atal-incubation-centres/data.json"}}]}</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Overpass:wght@400;600;800&display=swap">
 <style>
@@ -29,6 +56,9 @@ button,select,input{font:inherit;font-size:16px;color:inherit}
 
 /* hero */
 #hero{background:var(--sea)}
+#hero a.brand{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--ink);margin-bottom:clamp(16px,3vw,32px)}
+.brand b{display:block;font-size:22px;font-weight:800;line-height:1.1}.brand small{display:block;font-size:13px;color:var(--soft)}
+.states{display:flex;flex-wrap:wrap;gap:4px 14px;padding:0;margin:8px 0 18px;list-style:none;font-size:14px}
 #hero .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,4vw,56px);align-items:center}
 .legend{background:var(--land);border:2px solid var(--ink);padding:clamp(18px,3vw,32px)}
 .legend p{color:var(--soft);margin:12px 0 0}
@@ -54,7 +84,7 @@ nav a[aria-current=page]{background:var(--mag);color:#fff}
 .meta{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;color:var(--soft);font-size:14px}
 .ghost{min-height:44px;padding:0 14px;background:none;border:1.5px solid var(--line);cursor:pointer}
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
-.card{background:var(--card);border:1.5px solid var(--line);padding:16px;display:flex;flex-direction:column;gap:8px;text-align:left;cursor:pointer;color:inherit}
+.card{background:var(--card);border:1.5px solid var(--line);padding:16px;display:flex;flex-direction:column;gap:8px;text-align:left;cursor:pointer;color:inherit;text-decoration:none}
 .card:hover{border-color:var(--ink)}
 .card small{color:var(--soft);font-size:14px}
 .tags{display:flex;flex-wrap:wrap;gap:6px}
@@ -100,7 +130,7 @@ ul.st{padding-left:18px;margin:0}ul.st li{margin:4px 0}
 table{border-collapse:collapse;width:100%;background:var(--card)}
 th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top;font-size:15px}
 th{font-size:14px;color:var(--soft)}
-td button{background:none;border:0;padding:0;color:var(--mag);cursor:pointer;text-align:left;font-size:15px}
+
 
 footer{background:var(--ink);color:var(--bg)}
 footer p{max-width:80ch;margin:6px 0;font-size:14px}
@@ -115,6 +145,10 @@ footer a{color:inherit}
 <body>
 
 <header id="hero" class="band">
+  <a class="brand wrap" href="./" aria-label="AIC Directory home">
+    <svg viewBox="0 0 64 64" width="44" height="44" aria-hidden="true"><rect width="64" height="64" rx="12" fill="#13242e"/><rect x="8" y="9" width="14" height="14" rx="2" fill="#d6127e"/><rect x="25" y="9" width="14" height="14" rx="2" fill="#ff5fb0"/><rect x="42" y="9" width="14" height="14" rx="2" fill="#d6127e"/><rect x="16.5" y="26" width="14" height="14" rx="2" fill="#ff5fb0"/><rect x="33.5" y="26" width="14" height="14" rx="2" fill="#d6127e"/><rect x="25" y="43" width="14" height="14" rx="2" fill="#fbfbf2"/></svg>
+    <span><b>AIC Directory</b><small>by Flugelsoft Labs</small></span>
+  </a>
   <div class="wrap">
     <div class="legend">
       <h1>India's Atal incubation centres</h1>
@@ -200,6 +234,7 @@ footer a{color:inherit}
 
 <footer class="band"><div class="wrap">
   <p><b>About this data.</b> Compiled from aim.gov.in, centre websites and public reports. <span id="asof"></span> Calls open and close often, and some centres publish little online, so always confirm on the centre's own site before applying. Each centre lists its sources.</p>
+  <p><b>Browse centres by state</b></p><ul class="states" id="stateLinks"><li><a href="https://labs.flugelsoft.com/india-atal-incubation-centres/state/andhra-pradesh/">Andhra Pradesh</a></li><li><a href="https://labs.flugelsoft.com/india-atal-incubation-centres/state/assam/">Assam</a></li><li><a href="https://labs.flugelsoft.com/india-atal-incubation-centres/state/bihar/">Bihar</a></li><li><a href="https://labs.flugelsoft.com/india-atal-incubation-centres/state/chhattisgarh/">Chhattisgarh</a></li><li><a href="https://labs.flugelsoft.com/india-atal-incubation-centres/state/delhi/">Delhi</a></li><li><a href="https://labs.flugelsoft.com/india-atal-incubation-centres/state/goa/">Goa</a></li><li><a href="https://labs.flugelsoft.com/india-atal-incubation-centres/state/gujarat/">Gujarat</a></li><li><a href="https://labs.flugelsoft.com/india-atal-incubation-centres/state/haryana/">Haryana</a></li><li><a href="https://labs.flugelsoft.com/india-atal-incubation-centres/state/jammu-and-kashmir/">Jammu and Kashmir</a></li><li><a href="https://labs.flugelsoft.com/india-atal-incubation-centres/state/jharkhand/">Jharkhand</a></li><li><a href="https://labs.flugelsoft.com/india-atal-incubation-centres/state/karnataka/">Karnataka</a></li><li><a href="https://labs.flugelsoft.com/india-atal-incubation-centres/state/kerala/">Kerala</a></li><li><a href="https://labs.flugelsoft.com/india-atal-incubation-centres/state/madhya-pradesh/">Madhya Pradesh</a></li><li><a href="https://labs.flugelsoft.com/india-atal-incubation-centres/state/maharashtra/">Maharashtra</a></li><li><a href="https://labs.flugelsoft.com/india-atal-incubation-centres/state/nagaland/">Nagaland</a></li><li><a href="https://labs.flugelsoft.com/india-atal-incubation-centres/state/odisha/">Odisha</a></li><li><a href="https://labs.flugelsoft.com/india-atal-incubation-centres/state/puducherry/">Puducherry</a></li><li><a href="https://labs.flugelsoft.com/india-atal-incubation-centres/state/punjab/">Punjab</a></li><li><a href="https://labs.flugelsoft.com/india-atal-incubation-centres/state/rajasthan/">Rajasthan</a></li><li><a href="https://labs.flugelsoft.com/india-atal-incubation-centres/state/sikkim/">Sikkim</a></li><li><a href="https://labs.flugelsoft.com/india-atal-incubation-centres/state/tamil-nadu/">Tamil Nadu</a></li><li><a href="https://labs.flugelsoft.com/india-atal-incubation-centres/state/telangana/">Telangana</a></li><li><a href="https://labs.flugelsoft.com/india-atal-incubation-centres/state/uttar-pradesh/">Uttar Pradesh</a></li><li><a href="https://labs.flugelsoft.com/india-atal-incubation-centres/state/uttarakhand/">Uttarakhand</a></li><li><a href="https://labs.flugelsoft.com/india-atal-incubation-centres/state/west-bengal/">West Bengal</a></li></ul>
   <p><b>Disclaimer.</b> This directory is an independent compilation for general information only. It is not an official website of, and is not endorsed by, the Atal Innovation Mission, NITI Aayog or any government body or incubation centre listed. Details such as eligibility, funding amounts, deadlines and startup lists may be incomplete, out of date or changed without notice, and nothing here is legal, financial or investment advice. Verify everything with the centre or scheme's official source before applying or making decisions. Names and trademarks belong to their respective owners, and Flugelsoft Labs accepts no liability for any loss arising from use of this information.</p>
   <p style="margin-top:16px">Author: <a href="https://linkedin.com/in/kalyanjit" target="_blank" rel="noopener">Kalyanjit Hatibaruah</a> / <a href="https://linkedin.com/in/ronhatibaruah" target="_blank" rel="noopener">Ron Hatibaruah</a></p>
   <p>© 2026 Flugelsoft Labs. All rights reserved.</p>
@@ -210,6 +245,8 @@ footer a{color:inherit}
 const $=s=>document.querySelector(s);
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const url=u=>/^https?:\/\//i.test(u||'')?esc(u):'';
+const BASE='https://labs.flugelsoft.com/india-atal-incubation-centres/';
+const slug=t=>String(t).toLowerCase().replace(/&/g,'and').replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 const STAGES={idea:'Idea',prototype:'Prototype','early-revenue':'Early revenue',growth:'Growth'};
 const TYPES={AIC:'Atal Incubation Centre',EIC:'Established Incubation Centre',ACIC:'Atal Community Innovation Centre'};
 // tile map: state -> [col,row,short]
@@ -260,13 +297,13 @@ function match(c){
 function list(){
   const rows=D.centres.filter(match);
   $('#count').textContent=`${rows.length} of ${D.centres.length} centres`;
-  $('#list').innerHTML=rows.length?rows.map(c=>`<button class="card" data-id="${esc(c.id)}" type="button">
+  $('#list').innerHTML=rows.length?rows.map(c=>`<a class="card" href="centre/${esc(c.id)}/" data-id="${esc(c.id)}">
     <div class="tags"><span class="tag t">${esc(c.type)}</span>${isOpen(c)?'<span class="tag open">Call open</span>':''}</div>
     <h3>${esc(c.name)}</h3>
     <small>${esc([c.host,[c.city,c.state].filter(Boolean).join(', ')].filter(Boolean).join(' · '))}</small>
     <div class="tags">${(c.sectors||[]).slice(0,4).map(s=>`<span class="tag">${esc(s)}</span>`).join('')}</div>
     <small>${(c.programs||[]).length} program${(c.programs||[]).length==1?'':'s'} · ${(c.startups||[]).length} startups listed</small>
-  </button>`).join(''):'<p class="empty">No centre matches these filters. Try clearing one.</p>';
+  </a>`).join(''):'<p class="empty">No centre matches these filters. Try clearing one.</p>';
   ['q','state','type','sector','stage'].forEach(k=>{const el=$('#'+(k=='q'?'q':'f'+k[0].toUpperCase()+k.slice(1)));if(el.value!==F[k])el.value=F[k]});
   document.querySelectorAll('.tile').forEach(t=>t.setAttribute('aria-pressed',t.dataset.s===F.state));
   save();
@@ -284,6 +321,7 @@ function open(id){
     <section><h3>Programs</h3>${(c.programs||[]).length?c.programs.map(p=>`<div class="prog"><b>${esc(p.name)}</b>${p.kind?` <span class="tag">${esc(p.kind)}</span>`:''}<dl>${dl(p)}</dl>${url(p.applyUrl)?`<p style="margin:6px 0 0"><a href="${url(p.applyUrl)}" target="_blank" rel="noopener">Program page or application</a></p>`:''}</div>`).join(''):'<p class="sub">No program details published online. Contact the centre directly.</p>'}</section>
     <section><h3>Notable incubated startups</h3>${(c.startups||[]).length?`<ul class="st">${c.startups.map(s=>`<li><b>${url(s.url)?`<a href="${url(s.url)}" target="_blank" rel="noopener">${esc(s.name)}</a>`:esc(s.name)}</b>${s.sector?` · ${esc(s.sector)}`:''}${s.desc?`: ${esc(s.desc)}`:''}</li>`).join('')}</ul>`:'<p class="sub">No startup list found online.</p>'}
       ${url(c.portfolioUrl)?`<p><a href="${url(c.portfolioUrl)}" target="_blank" rel="noopener">Full portfolio on the centre's site</a></p>`:''}</section>
+    <p class="src"><a href="${BASE}centre/${esc(c.id)}/" target="_blank" rel="noopener">Link to this centre's page</a></p>
     <section><h3>Contact</h3>${url(c.website)?`<p><a href="${url(c.website)}" target="_blank" rel="noopener">${esc(c.website)}</a></p>`:''}${c.contact?`<p>${esc(c.contact)}</p>`:''}${!url(c.website)&&!c.contact?'<p class="sub">No website found.</p>':''}</section>
     ${(c.sources||[]).length?`<section><h3>Sources</h3><p class="src">${c.sources.filter(url).map(s=>`<a href="${url(s)}" target="_blank" rel="noopener">${esc(s)}</a>`).join('<br>')}</p>${c.asOf?`<p class="src">Checked ${esc(c.asOf)}</p>`:''}</section>`:''}
   </div>`;
@@ -308,7 +346,7 @@ function startups(){
   const q=$('#sq').value.trim().toLowerCase(),sec=$('#sSector').value,st=$('#sState').value;
   const rows=SU.filter(s=>(!sec||s.sector===sec)&&(!st||s.state===st)&&(!q||(s.name+' '+s.desc).toLowerCase().includes(q)));
   $('#scount').textContent=`${rows.length} startups`;
-  $('#stable tbody').innerHTML=rows.map(s=>`<tr><td><b>${url(s.url)?`<a href="${url(s.url)}" target="_blank" rel="noopener">${esc(s.name)}</a>`:esc(s.name)}</b></td><td>${esc(s.desc)}</td><td>${esc(s.sector)}</td><td><button type="button" data-id="${esc(s.cid)}">${esc(s.centre)}</button></td><td>${esc(s.state)}</td></tr>`).join('');
+  $('#stable tbody').innerHTML=rows.map(s=>`<tr><td><b>${url(s.url)?`<a href="${url(s.url)}" target="_blank" rel="noopener">${esc(s.name)}</a>`:esc(s.name)}</b></td><td>${esc(s.desc)}</td><td>${esc(s.sector)}</td><td><a href="centre/${esc(s.cid)}/" data-id="${esc(s.cid)}">${esc(s.centre)}</a></td><td>${esc(s.state)}</td></tr>`).join('');
 }
 
 // finder
@@ -346,7 +384,7 @@ function finder(){
     return {c,p,why};
   }).filter(x=>x.p>=3).sort((a,b)=>b.p-a.p).slice(0,10);
   const ct=Math.max(1,...cc.map(x=>x.p));
-  $('#rCentres').innerHTML=cc.length?cc.map(({c,p,why})=>`<div class="hit"><div class="score"><i style="width:${Math.round(100*p/ct)}%"></i></div><b>${esc(c.name)} <span class="tag t">${esc(c.type)}</span></b><span class="why">${esc([c.city,c.state].filter(Boolean).join(', '))} · ${esc(why.join(' · '))}</span><button class="ghost" type="button" data-id="${esc(c.id)}">See programs and startups</button></div>`).join(''):'<p class="sub">No close centre match. Pick a state or sector, or browse all centres.</p>';
+  $('#rCentres').innerHTML=cc.length?cc.map(({c,p,why})=>`<div class="hit"><div class="score"><i style="width:${Math.round(100*p/ct)}%"></i></div><b>${esc(c.name)} <span class="tag t">${esc(c.type)}</span></b><span class="why">${esc([c.city,c.state].filter(Boolean).join(', '))} · ${esc(why.join(' · '))}</span><a class="ghost" style="display:inline-flex;align-items:center;justify-self:start;text-decoration:none;color:inherit" href="centre/${esc(c.id)}/" data-id="${esc(c.id)}">See programs and startups</a></div>`).join(''):'<p class="sub">No close centre match. Pick a state or sector, or browse all centres.</p>';
 }
 
 // routing
@@ -362,6 +400,8 @@ addEventListener('hashchange',route);
 // events
 document.addEventListener('click',e=>{
   const t=e.target.closest('[data-id],[data-s],[data-close]');if(!t)return;
+  if(t.tagName==='A'&&(e.metaKey||e.ctrlKey||e.shiftKey||e.button))return;
+  e.preventDefault();
   if(t.dataset.close!==undefined){$('#dlg').close();return}
   if(t.dataset.s!==undefined){F.state=F.state===t.dataset.s?'':t.dataset.s;list();if(location.hash!=='#directory')location.hash='directory';else $('#v-directory').scrollIntoView({block:'start'});return}
   open(t.dataset.id);
@@ -383,6 +423,7 @@ fetch('data.json').then(r=>{if(!r.ok)throw new Error(r.status);return r.json()})
   SU=D.centres.flatMap(c=>(c.startups||[]).map(s=>({...s,centre:c.name,cid:c.id,state:c.state}))).sort((a,b)=>a.name.localeCompare(b.name));
   opts('#sSector',uniq(SU.map(s=>s.sector)));
   $('#asof').textContent=d.asOf?`Data checked ${d.asOf}.`:'';
+  $('#stateLinks').innerHTML=states.map(s=>`<li><a href="${BASE}state/${slug(s)}/">${esc(s)}</a></li>`).join('');
   figs();map();list();schemes();startups();finder();route();
 }).catch(err=>{$('#figs').innerHTML=`<div><b>!</b><span>Couldn't load the directory data (${esc(err.message)}). Reload to try again.</span></div>`});
 }

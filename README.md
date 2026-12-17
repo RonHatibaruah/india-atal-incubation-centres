@@ -11,8 +11,12 @@ A searchable directory of India's Atal Innovation Mission incubators: 118 Atal I
 - 31 national schemes: AIM programs, plus related DPIIT, BIRAC, DST and MeitY grants
 
 ## Files
-- `index.html`: the whole page (plain HTML, CSS and JavaScript, no build step)
+- `index.html`: the interactive directory (plain HTML, CSS and JavaScript)
 - `data.json`: the dataset (`centres[]`, `schemes[]`)
+- `build.py`: generates the static, search-friendly pages from `data.json`. Run `python3 build.py` after any data change.
+- `centre/<id>/` and `state/<state>/`: generated pages, one per centre and state, with clean URLs such as `/centre/aic-t-hub/` and `/state/karnataka/`
+- `sitemap.xml` and `robots.txt`: generated for search engines
+- `assets/`: logo, favicons, social preview image, and the CSS for the static pages
 
 To run it locally, serve the folder with any static server, for example `python3 -m http.server`. Opening `index.html` directly from disk won't work, because the page loads `data.json` with `fetch`.
 

@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://labs.flugelsoft.com/india-atal-incubation-centres/sitemap.xml
