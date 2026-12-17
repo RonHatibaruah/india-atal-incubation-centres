@@ -2,7 +2,7 @@
 
 A searchable directory of India's Atal Innovation Mission incubators: 118 Atal Incubation Centres (AICs), Established Incubation Centres (EICs) and Atal Community Innovation Centres (ACICs) across 25 states. For each centre it lists the programs it runs, notable incubated startups, and the national schemes founders can combine with incubation.
 
-**View it:** https://ronhatibaruah.github.io/india-atal-incubation-centres/
+**View it:** https://labs.flugelsoft.com/india-atal-incubation-centres/
 
 ## What's in it
 - A clickable map of centres by state, and filters by type, sector and stage
