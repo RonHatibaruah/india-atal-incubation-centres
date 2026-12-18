@@ -150,7 +150,7 @@ button[disabled]{opacity:.6;cursor:wait}
 <script>
 {
 // Set after deploying contact-relay (see contact-relay/README.md). Empty = the form falls back to opening an email.
-const ENDPOINT = '';
+const ENDPOINT = 'https://flugelsoft-contact.pages.dev/api/contact';
 const TO = 'advisory@flugelsoft.com';
 const EXPERTISE = ['Product and UX','Software engineering','AI and data','Cloud and DevOps','Hardware and IoT','Go-to-market and sales','Fundraising and investor readiness','Legal and compliance','Finance and accounting'];
 const $ = s => document.querySelector(s);
@@ -175,16 +175,18 @@ $('#cf').addEventListener('submit', async e => {
     d.message.length < 10 && 'a short message', !d.consent && 'the consent box'].filter(Boolean);
   if (missing.length) { status('Please add ' + (missing.length > 1 ? missing.slice(0, -1).join(', ') + ' and ' + missing.at(-1) : missing[0]) + '.', true); return; }
 
-  if (!ENDPOINT) {
+  const viaEmail = () => {
     const body = `Name: ${d.name}\nEmail: ${d.email}\nPhone: ${d.phone}\nStartup: ${d.startup}\nLocation: ${d.location}\nStage: ${d.stage}\nExpertise: ${d.expertise.join(', ')}\n\n${d.message}`;
     location.href = `mailto:${TO}?subject=${encodeURIComponent('[Flugelsoft Labs] ' + d.useCase + ': ' + d.name)}&body=${encodeURIComponent(body)}`;
     status(`Your email app should open with the message ready to send. If it doesn't, write to ${TO}.`);
-    return;
-  }
+    $('#send').disabled = false;
+  };
+  if (!ENDPOINT) { viaEmail(); return; }
   $('#send').disabled = true; status('Sending…');
   try {
     const r = await fetch(ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(d) });
     const j = await r.json().catch(() => ({}));
+    if (r.status === 503) { viaEmail(); return; }
     if (!r.ok || !j.ok) throw new Error(j.error || 'Something went wrong.');
     $('#cf').outerHTML = `<div class="done" role="status"><h3 style="margin:0 0 6px;font-size:22px">Thanks, we've got your message.</h3><p style="margin:0">Someone from the Flugelsoft Labs team will get back to you at <b></b>.</p></div>`;
     document.querySelector('.done b').textContent = d.email;
