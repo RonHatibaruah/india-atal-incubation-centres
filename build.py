@@ -63,7 +63,8 @@ def page(path, title, desc, body, crumbs, ld):
 </head>
 <body>
 <header class="band"><div class="wrap">
-<a class="brand" href="{up}">{LOGO}<span><b>AIC Directory</b><small>India's Atal incubation centres</small></span></a>
+<div class="top"><a class="brand" href="{up}">{LOGO}<span><b>AIC Directory</b><small>India's Atal incubation centres</small></span></a>
+<nav class="topnav" aria-label="Site"><a href="{up}">Centres</a><a href="{up}#finder">Program finder</a><a href="{up}flugelsoft-labs/">Flugelsoft Labs</a><a href="{up}flugelsoft-labs/#contact">Contact us</a></nav></div>
 <nav class="crumbs" aria-label="Breadcrumb">{crumb_html}</nav>
 {body[0]}
 </div></header>
@@ -151,7 +152,7 @@ def main():
     states = sorted({c['state'] for c in C})
     for sub in ('centre', 'state'):
         shutil.rmtree(ROOT / sub, ignore_errors=True)
-    urls = [BASE]
+    urls = [BASE, BASE + 'flugelsoft-labs/']
     for s in states:
         cs = [c for c in C if c['state'] == s]
         out = ROOT / 'state' / slug(s) / 'index.html'; out.parent.mkdir(parents=True); out.write_text(state_page(s, cs)); urls.append(BASE + f'state/{slug(s)}/')

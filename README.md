@@ -16,6 +16,8 @@ A searchable directory of India's Atal Innovation Mission incubators: 118 Atal I
 - `build.py`: generates the static, search-friendly pages from `data.json`. Run `python3 build.py` after any data change.
 - `centre/<id>/` and `state/<state>/`: generated pages, one per centre and state, with clean URLs such as `/centre/aic-t-hub/` and `/state/karnataka/`
 - `sitemap.xml` and `robots.txt`: generated for search engines
+- `flugelsoft-labs/`: the Flugelsoft Labs page with the contact form
+- `contact-relay/`: the Cloudflare Pages Function that emails form messages through Resend. See its README for the one-time setup.
 - `assets/`: logo, favicons, social preview image, and the CSS for the static pages
 
 To run it locally, serve the folder with any static server, for example `python3 -m http.server`. Opening `index.html` directly from disk won't work, because the page loads `data.json` with `fetch`.
