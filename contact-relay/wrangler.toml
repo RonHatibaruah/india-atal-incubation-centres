@@ -5,4 +5,4 @@ compatibility_date = "2026-11-01"
 [vars]
 TO_EMAIL = "advisory@flugelsoft.com"
 FROM_EMAIL = "Flugelsoft Labs <onboarding@resend.dev>"
-ALLOWED_ORIGINS = "https://labs.flugelsoft.com,http://localhost:8765,http://127.0.0.1:8765"
+ALLOWED_ORIGINS = "https://labs.flugelsoft.com,http://localhost:8765,http://127.0.0.1:8765,http://localhost:8766,http://127.0.0.1:8766"

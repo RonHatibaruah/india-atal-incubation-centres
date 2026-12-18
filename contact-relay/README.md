@@ -1,6 +1,6 @@
 # Contact relay (Cloudflare Pages Function)
 
-Receives the contact form on the Flugelsoft Labs page and emails each message to `advisory@flugelsoft.com` through [Resend](https://resend.com). The Resend API key stays in Cloudflare as a secret and never appears in the website code.
+Receives the contact forms on the Flugelsoft Labs pages (the AIC Directory, and Crypto Grants Worldwide, which sends `form: "crypto-grants"`) and emails each message to `advisory@flugelsoft.com` through [Resend](https://resend.com). The Resend API key stays in Cloudflare as a secret and never appears in the website code.
 
 ## Deploy (one time)
 
